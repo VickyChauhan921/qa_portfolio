@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA Engineer GitHub Profile README Generator</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: rgba(255,255,255,0.8);
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s;
+            font-size: 13px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .nav-link:hover {
+            background: #6C3FD1;
+            color: white;
+            border-color: #6C3FD1;
+            transform: translateY(-2px);
+        }
+
+        .header-content {
+            text-align: center;
+            width: 100%;
+            padding: 40px 20px;
+        }
+
+        .header-logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .header-logo span {
+            color: #6C3FD1;
+            text-shadow: 0 0 20px rgba(108, 63, 209, 0.5);
+        }
+
+        .header-title {
+            font-size: 1.5rem;
+            margin: 15px 0 10px;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .header-subtitle {
+            color: rgba(255,255,255,0.7);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .header-badges {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .form-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .form-section:hover {
+            transform: translateY(-2px);
+        }
+
+        .section-title {
+            color: #1a1a2e;
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #6C3FD1;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: #6C3FD1;
+        }
+
+        .section-desc {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        /* Form Inputs */
+        .form-input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.3s;
+            color: #333;
+            background: #fafafa;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #6C3FD1;
+            box-shadow: 0 0 0 4px rgba(108, 63, 209, 0.1);
+            background: white;
+        }
+
+        .form-input::placeholder {
+            color: #aaa;
+        }
+
+        .full-width {
+            width: 100%;
+        }
+
+        /* Title Section */
+        .title-row {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .title-options {
+            display: flex;
+            gap: 10px;
+        }
+
+        .radio-label {
+            padding: 8px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .radio-label:hover {
+            border-color: #6C3FD1;
+        }
+
+        .radio-label input {
+            display: none;
+        }
+
+        .radio-label:has(input:checked) {
+            background: #6C3FD1;
+            color: white;
+            border-color: #6C3FD1;
+        }
+
+        /* Work Grid */
+        .work-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .work-item label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #444;
+        }
+
+        .work-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .work-inputs {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .skill-badge {
+            padding: 14px 18px;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            user-select: none;
+            background: #fafafa;
+        }
+
+        .skill-badge:hover {
+            border-color: #6C3FD1;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(108, 63, 209, 0.15);
+        }
+
+        .skill-badge.selected {
+            background: linear-gradient(135deg, #6C3FD1 0%, #8b5cf6 100%);
+            color: white;
+            border-color: #6C3FD1;
+            box-shadow: 0 4px 15px rgba(108, 63, 209, 0.3);
+        }
+
+        .skill-badge input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #6C3FD1;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .skill-badge.selected input[type="checkbox"] {
+            accent-color: white;
+        }
+
+        .skill-badge i {
+            width: 22px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .skill-badge.selected i {
+            color: white !important;
+        }
+
+        /* Search */
+        .skills-search {
+            margin-bottom: 15px;
+        }
+
+        /* Social Grid */
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .social-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+        }
+
+        .social-item i {
+            color: #6C3FD1;
+            width: 20px;
+            font-size: 1.1rem;
+        }
+
+        .social-item .form-input {
+            flex: 1;
+            border: none;
+            padding: 5px;
+        }
+
+        .social-item .form-input:focus {
+            box-shadow: none;
+        }
+
+        /* Addons Grid */
+        .addons-grid {
+            display: grid;
+            gap: 10px;
+        }
+
+        .addon-item {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .addon-item:hover {
+            border-color: #6C3FD1;
+        }
+
+        .addon-item:has(input:checked) {
+            background: rgba(108, 63, 209, 0.1);
+            border-color: #6C3FD1;
+        }
+
+        .addon-item input {
+            width: 18px;
+            height: 18px;
+            accent-color: #6C3FD1;
+        }
+
+        /* Theme Grid */
+        .theme-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .theme-option {
+            padding: 10px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .theme-option:hover {
+            border-color: #6C3FD1;
+        }
+
+        .theme-option input {
+            display: none;
+        }
+
+        .theme-option:has(input:checked) {
+            background: #6C3FD1;
+            color: white;
+            border-color: #6C3FD1;
+        }
+
+        /* Buttons */
+        .generate-section {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+
+        .btn {
+            padding: 14px 35px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6C3FD1 0%, #8b5cf6 100%);
+            color: white;
+            border-color: #6C3FD1;
+            box-shadow: 0 4px 15px rgba(108, 63, 209, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(108, 63, 209, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #6C3FD1;
+            border-color: #e8e8e8;
+        }
+
+        .btn-secondary:hover {
+            background: #6C3FD1;
+            color: white;
+            border-color: #6C3FD1;
+            transform: translateY(-3px);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #00C853 0%, #00e676 100%);
+            color: white;
+            border-color: #00C853;
+            box-shadow: 0 4px 15px rgba(0, 200, 83, 0.3);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 200, 83, 0.4);
+        }
+
+        /* Output Section */
+        .output-section {
+            display: none;
+        }
+
+        .output-section.show {
+            display: block;
+        }
+
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .output-header .section-title {
+            border: none;
+            margin: 0;
+        }
+
+        .output-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 13px;
+        }
+
+        .output-tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border: none;
+            background: #f0f0f0;
+            cursor: pointer;
+            font-weight: 500;
+            border-radius: 5px 5px 0 0;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: #6C3FD1;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tab-content pre {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            max-height: 400px;
+            font-size: 13px;
+        }
+
+        .preview-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            min-height: 200px;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 50px 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+            letter-spacing: 2px;
+        }
+
+        .footer-logo span {
+            color: #6C3FD1;
+        }
+
+        .footer p {
+            color: rgba(255,255,255,0.7);
+            margin: 12px 0;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #6C3FD1;
+            transform: translateY(-2px);
+        }
+
+        .footer-copy {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.5) !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .header-title {
+                font-size: 1.3rem;
+            }
+            
+            .title-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .title-options {
+                justify-content: center;
+            }
+            
+            .form-section {
+                padding: 15px;
+            }
+            
+            .generate-section {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <a href="#" class="nav-link"><i class="fas fa-star"></i> Star on GitHub</a>
+            <a href="#" class="nav-link"><i class="fas fa-code-branch"></i> Fork</a>
+            <a href="#" class="nav-link"><i class="fas fa-bug"></i> Report Bug</a>
+            <a href="#" class="nav-link"><i class="fas fa-lightbulb"></i> Features</a>
+        </nav>
+        <div class="header-content">
+            <div class="header-logo">QA<span>G</span></div>
+            <h1 class="header-title">QA Engineer GitHub Profile README Generator</h1>
+            <p class="header-subtitle">
+                <i class="fas fa-flask"></i> Build your perfect QA portfolio in minutes <i class="fas fa-flask"></i>
+            </p>
+            <div class="header-badges">
+                <img src="https://img.shields.io/badge/Made_for-QA_Engineers-6C3FD1?style=flat-square" alt="Made for QA Engineers">
+                <img src="https://img.shields.io/badge/100%25-Free-00C853?style=flat-square" alt="Free">
+                <img src="https://img.shields.io/badge/No_Signup-Required-FF6D00?style=flat-square" alt="No Signup Required">
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Section: Title -->
+        <section class="form-section">
+            <h2 class="section-title"><i class="fas fa-user"></i> Title</h2>
+            <div class="title-row">
+                <div class="title-options">
+                    <label class="radio-label"><input type="radio" name="titleTag" value="h1" checked> H1</label>
+                    <label class="radio-label"><input type="radio" name="titleTag" value="h2"> H2</label>
+                    <label class="radio-label"><input type="radio" name="titleTag" value="p"> p</label>
+                </div>
+                <input type="text" id="titleText" class="form-input full-width" placeholder="Hi 👋, I'm [Your Name]">
+            </div>
+        </section>
+
+        <!-- Section: Subtitle -->
+        <section class="form-section">
+            <h2 class="section-title"><i class="fas fa-circle-info"></i> Subtitle</h2>
+            <input type="text" id="subtitleText" class="form-input full-width" placeholder="A passionate QA Engineer ensuring software quality">
+        </section>
+
+        <!-- Section: Work -->
+        <section class="form-section">
+            <h2 class="section-title"><i class="fas fa-briefcase"></i> Work</h2>
+            <div class="work-grid">
+                <div class="work-item">
+                    <label>🔭 I'm currently working at</label>
+                    <input type="text" id="workCompany" class="form-input" placeholder="Company Name">
+                </div>
+                <div class="work-item">
+                    <label>🤝 I'm looking to collaborate on</label>
+                    <input type="text" id="collabProject" class="form-input" placeholder="Project Name">
+                </div>
+                <div class="work-item">
+                    <label>🔍 I'm looking for help with</label>
+                    <input type="text" id="helpProject" class="form-input" placeholder="Project Name">
+                </div>
+                <div class="work-item">
+                    <label>🌱 I'm currently learning</label>
+                    <input type="text" id="learning" class="form-input full-width" placeholder="Playwright, Performance Testing, etc.">
+                </div>
+                <div class="work-item">
+                    <label>💬 Ask me about</label>
+                    <input type="text" id="askAbout" class="form-input full-width" placeholder="Test Automation, CI/CD, API Testing">
+                </div>
+                <div class="work-item">
+                    <label>📫 How to reach me</label>
+                    <input type="text" id="reachMe" class="form-input full-width" placeholder="your.email@example.com">
+                </div>
+                <div class="work-item">
+                    <label>🌐 All of my projects are available at</label>
+                    <input type="text" id="portfolioLink" class="form-input full-width" placeholder="https://your-portfolio.com">
+                </div>
+                <div class="work-item">
+                    <label>📝 I regularly write articles on</label>
+                    <input type="text" id="blogLink" class="form-input full-width" placeholder="https://your-blog.com">
+                </div>
+                <div class="work-item">
+                    <label>📄 Know about my experiences</label>
+                    <input type="text" id="resumeLink" class="form-input full-width" placeholder="https://your-resume-link.com">
+                </div>
+                <div class="work-item">
+                    <label>⚡ Fun fact</label>
+                    <input type="text" id="funFact" class="form-input full-width" placeholder="I think bugs are just undocumented features 🐛">
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: QA Expertise -->
+        <section class="form-section">
+            <h2 class="section-title"><i class="fas fa-vial"></i> QA Expertise & Testing Types</h2>
+            <p class="section-desc">Select your areas of testing expertise</p>
+            <div class="skills-grid" id="expertiseContainer">
+                <label class="skill-badge">
+                    <input type="checkbox" value="e2e">
+                    <i class="fas fa-route"></i> E2E Testing
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="integration">
+                    <i class="fas fa-plug"></i> Integration Testing
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="unit">
+                    <i class="fas fa-cube"></i> Unit Testing
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="api">
+                    <i class="fas fa-network-wired"></i> API Testing
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="performance">
+                    <i class="fas fa-gauge-high"></i> Performance Testing
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="mobile">
+                    <i class="fas fa-mobile-screen-button"></i> Mobile Testing
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="security">
+                    <i class="fas fa-shield-halved"></i> Security Testing
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="automation">
+                    <i class="fas fa-robot"></i> Automation Testing
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="manual">
+                    <i class="fas fa-hand-pointer"></i> Manual Testing
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="visual">
+                    <i class="fas fa-eye"></i> Visual Testing
+                </label>
+            </div>
+        </section>
+
+        <!-- Section: Skills -->
+        <section class="form-section">
+            <h2 class="section-title"><i class="fas fa-tools"></i> Skills & Tools</h2>
+            <div class="skills-search">
+                <input type="text" id="skillSearch" class="form-input" placeholder="🔍 Search skills...">
+            </div>
+            <div class="skills-grid" id="skillsContainer">
+                <label class="skill-badge">
+                    <input type="checkbox" value="playwright">
+                    <i class="fas fa-play"></i> Playwright
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="selenium">
+                    <i class="fab fa-chrome"></i> Selenium
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="cypress">
+                    <i class="fab fa-cypress"></i> Cypress
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="postman">
+                    <i class="fas fa-paper-plane"></i> Postman
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="jmeter">
+                    <i class="fas fa-chart-simple"></i> JMeter
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="appium">
+                    <i class="fas fa-mobile"></i> Appium
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="junit">
+                    <i class="fas fa-flask"></i> JUnit/TestNG
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="cucumber">
+                    <i class="fas fa-leaf"></i> Cucumber
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="jenkins">
+                    <i class="fab fa-jenkins"></i> Jenkins
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="docker">
+                    <i class="fab fa-docker"></i> Docker
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="git">
+                    <i class="fab fa-git-alt"></i> Git
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="sql">
+                    <i class="fas fa-database"></i> SQL
+                </label>
+            </div>
+        </section>
+
+        <!-- Section: Certifications -->
+        <section class="form-section">
+            <h2 class="section-title"><i class="fas fa-certificate"></i> Certifications</h2>
+            <p class="section-desc">Select your QA certifications</p>
+            <div class="skills-grid" id="certificationsContainer">
+                <label class="skill-badge">
+                    <input type="checkbox" value="ISTQB">
+                    <i class="fas fa-award"></i> ISTQB
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="CSTE">
+                    <i class="fas fa-medal"></i> CSTE
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="CSQA">
+                    <i class="fas fa-circle-check"></i> CSQA
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="ASTQB">
+                    <i class="fas fa-star"></i> ASTQB
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="ICAgile">
+                    <i class="fas fa-person-cycling"></i> ICAgile
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="Scrum Master">
+                    <i class="fas fa-user-astronaut"></i> Scrum Master
+                </label>
+            </div>
+        </section>
+
+        <!-- Section: Methodologies -->
+        <section class="form-section">
+            <h2 class="section-title"><i class="fas fa-clipboard-list"></i> QA Methodologies</h2>
+            <p class="section-desc">Select methodologies you practice</p>
+            <div class="skills-grid" id="methodologiesContainer">
+                <label class="skill-badge">
+                    <input type="checkbox" value="Agile">
+                    <i class="fas fa-arrows-up-down-left-right"></i> Agile
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="Scrum">
+                    <i class="fas fa-users"></i> Scrum
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="Kanban">
+                    <i class="fas fa-table-columns"></i> Kanban
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="TDD">
+                    <i class="fas fa-code"></i> TDD
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="BDD">
+                    <i class="fas fa-comments"></i> BDD
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="DevOps">
+                    <i class="fas fa-infinity"></i> DevOps
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="SAFe">
+                    <i class="fas fa-sitemap"></i> SAFe
+                </label>
+                <label class="skill-badge">
+                    <input type="checkbox" value="Waterfall">
+                    <i class="fas fa-water"></i> Waterfall
+                </label>
+            </div>
+        </section>
+
+        <!-- Section: Social -->
+        <section class="form-section">
+            <h2 class="section-title"><i class="fas fa-share-nodes"></i> Social</h2>
+            <div class="social-grid">
+                <div class="social-item">
+                    <i class="fab fa-github"></i>
+                    <input type="text" id="socialGithub" class="form-input" placeholder="GitHub username">
+                </div>
+                <div class="social-item">
+                    <i class="fab fa-linkedin"></i>
+                    <input type="text" id="socialLinkedin" class="form-input" placeholder="LinkedIn username">
+                </div>
+                <div class="social-item">
+                    <i class="fab fa-x-twitter"></i>
+                    <input type="text" id="socialTwitter" class="form-input" placeholder="Twitter username">
+                </div>
+                <div class="social-item">
+                    <i class="fab fa-stack-overflow"></i>
+                    <input type="text" id="socialStackoverflow" class="form-input" placeholder="Stack Overflow user ID">
+                </div>
+                <div class="social-item">
+                    <i class="fab fa-medium"></i>
+                    <input type="text" id="socialMedium" class="form-input" placeholder="Medium username">
+                </div>
+                <div class="social-item">
+                    <i class="fab fa-dev"></i>
+                    <input type="text" id="socialDevto" class="form-input" placeholder="Dev.to username">
+                </div>
+                <div class="social-item">
+                    <i class="fab fa-hashnode"></i>
+                    <input type="text" id="socialHashnode" class="form-input" placeholder="Hashnode username">
+                </div>
+                <div class="social-item">
+                    <i class="fab fa-youtube"></i>
+                    <input type="text" id="socialYoutube" class="form-input" placeholder="YouTube channel name">
+                </div>
+                <div class="social-item">
+                    <i class="fas fa-globe"></i>
+                    <input type="text" id="socialWebsite" class="form-input" placeholder="Personal website URL">
+                </div>
+                <div class="social-item">
+                    <i class="fab fa-discord"></i>
+                    <input type="text" id="socialDiscord" class="form-input" placeholder="Discord invite link">
+                </div>
+                <div class="social-item">
+                    <i class="fas fa-envelope"></i>
+                    <input type="text" id="socialEmail" class="form-input" placeholder="Email address">
+                </div>
+                <div class="social-item">
+                    <i class="fab fa-instagram"></i>
+                    <input type="text" id="socialInstagram" class="form-input" placeholder="Instagram username">
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Add-ons -->
+        <section class="form-section">
+            <h2 class="section-title"><i class="fas fa-plus-square"></i> Add-ons</h2>
+            <div class="addons-grid">
+                <label class="addon-item">
+                    <input type="checkbox" id="addonVisitors">
+                    <span>Display profile visitors count badge 👀</span>
+                </label>
+                <label class="addon-item">
+                    <input type="checkbox" id="addonTrophies">
+                    <span>Display GitHub trophies 🏆</span>
+                </label>
+                <label class="addon-item">
+                    <input type="checkbox" id="addonStats">
+                    <span>Display GitHub stats card 📊</span>
+                </label>
+                <label class="addon-item">
+                    <input type="checkbox" id="addonStreak">
+                    <span>Display GitHub streak stats 🔥</span>
+                </label>
+                <label class="addon-item">
+                    <input type="checkbox" id="addonTopLangs">
+                    <span>Display top languages card 💻</span>
+                </label>
+                <label class="addon-item">
+                    <input type="checkbox" id="addonContribGraph">
+                    <span>Display contribution graph 📈</span>
+                </label>
+                <label class="addon-item">
+                    <input type="checkbox" id="addonTypingSvg">
+                    <span>Display typing animation in header ⌨️</span>
+                </label>
+                <label class="addon-item">
+                    <input type="checkbox" id="addonWaveHeader">
+                    <span>Display wave header banner 🌊</span>
+                </label>
+                <label class="addon-item">
+                    <input type="checkbox" id="addonQuote">
+                    <span>Display random dev quote 💭</span>
+                </label>
+            </div>
+        </section>
+
+        <!-- Section: Theme -->
+        <section class="form-section">
+            <h2 class="section-title"><i class="fas fa-palette"></i> Stats Theme</h2>
+            <div class="theme-grid">
+                <label class="theme-option"><input type="radio" name="statsTheme" value="default" checked> Default</label>
+                <label class="theme-option"><input type="radio" name="statsTheme" value="radical"> Radical</label>
+                <label class="theme-option"><input type="radio" name="statsTheme" value="tokyonight"> Tokyo Night</label>
+                <label class="theme-option"><input type="radio" name="statsTheme" value="dracula"> Dracula</label>
+                <label class="theme-option"><input type="radio" name="statsTheme" value="dark"> Dark</label>
+                <label class="theme-option"><input type="radio" name="statsTheme" value="onedark"> One Dark</label>
+                <label class="theme-option"><input type="radio" name="statsTheme" value="gruvbox"> Gruvbox</label>
+                <label class="theme-option"><input type="radio" name="statsTheme" value="material-palenight"> Material Palenight</label>
+            </div>
+        </section>
+
+        <!-- Generate Buttons -->
+        <div class="generate-section">
+            <button id="btnGenerate" class="btn btn-primary">
+                <i class="fas fa-wand-magic-sparkles"></i> Generate README
+            </button>
+            <button id="btnPreview" class="btn btn-secondary">
+                <i class="fas fa-eye"></i> Preview
+            </button>
+            <button id="btnReset" class="btn btn-secondary" style="color:#c62828;border-color:#c62828;">
+                <i class="fas fa-rotate-left"></i> Reset
+            </button>
+        </div>
+
+        <!-- Output Section -->
+        <section id="outputSection" class="form-section output-section">
+            <div class="output-header">
+                <h2 class="section-title"><i class="fas fa-file-code"></i> Generated README.md</h2>
+                <div class="output-actions">
+                    <button id="btnCopy" class="btn btn-secondary btn-small">
+                        <i class="fas fa-copy"></i> Copy Markdown
+                    </button>
+                    <button id="btnDownload" class="btn btn-success btn-small">
+                        <i class="fas fa-download"></i> Download README.md
+                    </button>
+                </div>
+            </div>
+            <div class="output-tabs">
+                <button class="tab-btn active" data-tab="markdown">Markdown</button>
+                <button class="tab-btn" data-tab="preview">Preview</button>
+            </div>
+            <div id="markdownTab" class="tab-content active">
+                <pre><code id="markdownOutput"></code></pre>
+            </div>
+            <div id="previewTab" class="tab-content">
+                <div id="previewOutput" class="preview-container"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-logo">QA<span>G</span></div>
+        <p>QA Engineer GitHub Profile README Generator</p>
+        <div class="footer-links">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Features</a>
+        </div>
+        <p class="footer-copy">Built with ❤️ for QA Engineers everywhere</p>
+    </footer>
+
+     <script>
+        let generatedReadme = '';
+        
+        // Get selected skills
+        function getSelectedSkills(containerId) {
+            const selected = [];
+            const checkboxes = document.querySelectorAll('#' + containerId + ' input[type="checkbox"]:checked');
+            checkboxes.forEach(function(checkbox) {
+                selected.push(checkbox.value);
+            });
+            return selected;
+        }
+        
+        // Save form data to localStorage
+        function saveFormData() {
+            var data = {
+                titleTag: (document.querySelector('input[name="titleTag"]:checked') || {}).value || 'h1',
+                titleText: document.getElementById('titleText').value,
+                subtitleText: document.getElementById('subtitleText').value,
+                workCompany: document.getElementById('workCompany').value,
+                collabProject: document.getElementById('collabProject').value,
+                helpProject: document.getElementById('helpProject').value,
+                learning: document.getElementById('learning').value,
+                askAbout: document.getElementById('askAbout').value,
+                reachMe: document.getElementById('reachMe').value,
+                portfolioLink: document.getElementById('portfolioLink').value,
+                blogLink: document.getElementById('blogLink').value,
+                resumeLink: document.getElementById('resumeLink').value,
+                funFact: document.getElementById('funFact').value,
+                socialGithub: document.getElementById('socialGithub').value,
+                socialLinkedin: document.getElementById('socialLinkedin').value,
+                socialTwitter: document.getElementById('socialTwitter').value,
+                socialStackoverflow: document.getElementById('socialStackoverflow').value,
+                socialMedium: document.getElementById('socialMedium').value,
+                socialDevto: document.getElementById('socialDevto').value,
+                socialHashnode: document.getElementById('socialHashnode').value,
+                socialYoutube: document.getElementById('socialYoutube').value,
+                socialWebsite: document.getElementById('socialWebsite').value,
+                socialDiscord: document.getElementById('socialDiscord').value,
+                socialEmail: document.getElementById('socialEmail').value,
+                socialInstagram: document.getElementById('socialInstagram').value,
+                statsTheme: (document.querySelector('input[name="statsTheme"]:checked') || {}).value || 'default',
+                addonVisitors: document.getElementById('addonVisitors').checked,
+                addonTrophies: document.getElementById('addonTrophies').checked,
+                addonStats: document.getElementById('addonStats').checked,
+                addonStreak: document.getElementById('addonStreak').checked,
+                addonTopLangs: document.getElementById('addonTopLangs').checked,
+                addonContribGraph: document.getElementById('addonContribGraph').checked,
+                addonTypingSvg: document.getElementById('addonTypingSvg').checked,
+                addonWaveHeader: document.getElementById('addonWaveHeader').checked,
+                addonQuote: document.getElementById('addonQuote').checked,
+                selectedExpertise: getSelectedSkills('expertiseContainer'),
+                selectedSkills: getSelectedSkills('skillsContainer'),
+                selectedCertifications: getSelectedSkills('certificationsContainer'),
+                selectedMethodologies: getSelectedSkills('methodologiesContainer')
+            };
+            localStorage.setItem('qaPortfolioData', JSON.stringify(data));
+        }
+
+        // Load form data from localStorage
+        function loadFormData() {
+            var savedData = localStorage.getItem('qaPortfolioData');
+            if (!savedData) return;
+
+            try {
+                var data = JSON.parse(savedData);
+
+                if (data.titleText) document.getElementById('titleText').value = data.titleText;
+                if (data.subtitleText) document.getElementById('subtitleText').value = data.subtitleText;
+                if (data.workCompany) document.getElementById('workCompany').value = data.workCompany;
+                if (data.collabProject) document.getElementById('collabProject').value = data.collabProject;
+                if (data.helpProject) document.getElementById('helpProject').value = data.helpProject;
+                if (data.learning) document.getElementById('learning').value = data.learning;
+                if (data.askAbout) document.getElementById('askAbout').value = data.askAbout;
+                if (data.reachMe) document.getElementById('reachMe').value = data.reachMe;
+                if (data.portfolioLink) document.getElementById('portfolioLink').value = data.portfolioLink;
+                if (data.blogLink) document.getElementById('blogLink').value = data.blogLink;
+                if (data.resumeLink) document.getElementById('resumeLink').value = data.resumeLink;
+                if (data.funFact) document.getElementById('funFact').value = data.funFact;
+                if (data.socialGithub) document.getElementById('socialGithub').value = data.socialGithub;
+                if (data.socialLinkedin) document.getElementById('socialLinkedin').value = data.socialLinkedin;
+                if (data.socialTwitter) document.getElementById('socialTwitter').value = data.socialTwitter;
+                if (data.socialStackoverflow) document.getElementById('socialStackoverflow').value = data.socialStackoverflow;
+                if (data.socialMedium) document.getElementById('socialMedium').value = data.socialMedium;
+                if (data.socialDevto) document.getElementById('socialDevto').value = data.socialDevto;
+                if (data.socialHashnode) document.getElementById('socialHashnode').value = data.socialHashnode;
+                if (data.socialYoutube) document.getElementById('socialYoutube').value = data.socialYoutube;
+                if (data.socialWebsite) document.getElementById('socialWebsite').value = data.socialWebsite;
+                if (data.socialDiscord) document.getElementById('socialDiscord').value = data.socialDiscord;
+                if (data.socialEmail) document.getElementById('socialEmail').value = data.socialEmail;
+                if (data.socialInstagram) document.getElementById('socialInstagram').value = data.socialInstagram;
+
+                var titleTagRadio = document.querySelector('input[name="titleTag"][value="' + data.titleTag + '"]');
+                if (titleTagRadio) titleTagRadio.checked = true;
+
+                var statsThemeRadio = document.querySelector('input[name="statsTheme"][value="' + data.statsTheme + '"]');
+                if (statsThemeRadio) statsThemeRadio.checked = true;
+
+                if (data.addonVisitors) document.getElementById('addonVisitors').checked = true;
+                if (data.addonTrophies) document.getElementById('addonTrophies').checked = true;
+                if (data.addonStats) document.getElementById('addonStats').checked = true;
+                if (data.addonStreak) document.getElementById('addonStreak').checked = true;
+                if (data.addonTopLangs) document.getElementById('addonTopLangs').checked = true;
+                if (data.addonContribGraph) document.getElementById('addonContribGraph').checked = true;
+                if (data.addonTypingSvg) document.getElementById('addonTypingSvg').checked = true;
+                if (data.addonWaveHeader) document.getElementById('addonWaveHeader').checked = true;
+                if (data.addonQuote) document.getElementById('addonQuote').checked = true;
+
+                if (data.selectedExpertise) {
+                    data.selectedExpertise.forEach(function(value) {
+                        var checkbox = document.querySelector('#expertiseContainer input[value="' + value + '"]');
+                        if (checkbox) {
+                            checkbox.checked = true;
+                            checkbox.closest('.skill-badge').classList.add('selected');
+                        }
+                    });
+                }
+                if (data.selectedSkills) {
+                    data.selectedSkills.forEach(function(value) {
+                        var checkbox = document.querySelector('#skillsContainer input[value="' + value + '"]');
+                        if (checkbox) {
+                            checkbox.checked = true;
+                            checkbox.closest('.skill-badge').classList.add('selected');
+                        }
+                    });
+                }
+                if (data.selectedCertifications) {
+                    data.selectedCertifications.forEach(function(value) {
+                        var checkbox = document.querySelector('#certificationsContainer input[value="' + value + '"]');
+                        if (checkbox) {
+                            checkbox.checked = true;
+                            checkbox.closest('.skill-badge').classList.add('selected');
+                        }
+                    });
+                }
+                if (data.selectedMethodologies) {
+                    data.selectedMethodologies.forEach(function(value) {
+                        var checkbox = document.querySelector('#methodologiesContainer input[value="' + value + '"]');
+                        if (checkbox) {
+                            checkbox.checked = true;
+                            checkbox.closest('.skill-badge').classList.add('selected');
+                        }
+                    });
+                }
+            } catch (e) {
+                console.log('Error loading saved data:', e);
+            }
+        }
+
+        // Skill badge click handler
+        document.querySelectorAll('.skill-badge').forEach(function(badge) {
+            badge.addEventListener('click', function(e) {
+                e.preventDefault();
+                var checkbox = badge.querySelector('input[type="checkbox"]');
+                checkbox.checked = !checkbox.checked;
+                if (checkbox.checked) {
+                    badge.classList.add('selected');
+                } else {
+                    badge.classList.remove('selected');
+                }
+                saveFormData();
+            });
+
+            var checkbox = badge.querySelector('input[type="checkbox"]');
+            checkbox.addEventListener('click', function(e) {
+                e.stopPropagation();
+                if (this.checked) {
+                    badge.classList.add('selected');
+                } else {
+                    badge.classList.remove('selected');
+                }
+            });
+
+            if (checkbox.checked) {
+                badge.classList.add('selected');
+            }
+        });
+
+        // Tab switching
+        document.querySelectorAll('.tab-btn').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                var tab = this.getAttribute('data-tab');
+
+                document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+                document.querySelectorAll('.tab-content').forEach(function(c) { c.classList.remove('active'); });
+
+                btn.classList.add('active');
+                document.getElementById(tab + 'Tab').classList.add('active');
+            });
+        });
+
+        // Generate README function
+        function generateReadme() {
+            var titleTagEl = document.querySelector('input[name="titleTag"]:checked');
+            var titleTag = titleTagEl ? titleTagEl.value : 'h1';
+            var titleText = document.getElementById('titleText').value || 'Your Name';
+            var subtitleText = document.getElementById('subtitleText').value || '';
+
+            var title = titleTag === 'h1' ? '# ' + titleText : titleTag === 'h2' ? '## ' + titleText : titleText;
+
+            var workCompany = document.getElementById('workCompany').value;
+            var collabProject = document.getElementById('collabProject').value;
+            var helpProject = document.getElementById('helpProject').value;
+            var learning = document.getElementById('learning').value;
+            var askAbout = document.getElementById('askAbout').value;
+            var reachMe = document.getElementById('reachMe').value;
+            var portfolioLink = document.getElementById('portfolioLink').value;
+            var blogLink = document.getElementById('blogLink').value;
+            var resumeLink = document.getElementById('resumeLink').value;
+            var funFact = document.getElementById('funFact').value;
+
+            var github = document.getElementById('socialGithub').value;
+            var linkedin = document.getElementById('socialLinkedin').value;
+            var twitter = document.getElementById('socialTwitter').value;
+            var stackoverflow = document.getElementById('socialStackoverflow').value;
+            var medium = document.getElementById('socialMedium').value;
+            var devto = document.getElementById('socialDevto').value;
+            var hashnode = document.getElementById('socialHashnode').value;
+            var youtube = document.getElementById('socialYoutube').value;
+            var website = document.getElementById('socialWebsite').value;
+            var discord = document.getElementById('socialDiscord').value;
+            var email = document.getElementById('socialEmail').value;
+            var instagram = document.getElementById('socialInstagram').value;
+
+            var expertise = getSelectedSkills('expertiseContainer');
+            var skills = getSelectedSkills('skillsContainer');
+            var certifications = getSelectedSkills('certificationsContainer');
+            var methodologies = getSelectedSkills('methodologiesContainer');
+
+            var statsThemeEl = document.querySelector('input[name="statsTheme"]:checked');
+            var statsTheme = statsThemeEl ? statsThemeEl.value : 'default';
+
+            var addonVisitors = document.getElementById('addonVisitors').checked;
+            var addonTrophies = document.getElementById('addonTrophies').checked;
+            var addonStats = document.getElementById('addonStats').checked;
+            var addonStreak = document.getElementById('addonStreak').checked;
+            var addonTopLangs = document.getElementById('addonTopLangs').checked;
+            var addonContribGraph = document.getElementById('addonContribGraph').checked;
+            var addonTypingSvg = document.getElementById('addonTypingSvg').checked;
+            var addonWaveHeader = document.getElementById('addonWaveHeader').checked;
+            var addonQuote = document.getElementById('addonQuote').checked;
+
+            var readme = '';
+
+            if (addonTypingSvg) {
+                var typingText = subtitleText || titleText;
+                readme += '<h3 align="center"><a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=30&pause=1000&color=6C3FD1&center=true&vCenter=true&width=435&lines=' + encodeURIComponent(typingText) + '" alt="Typing SVG" /></a></h3>\n\n';
+            }
+
+            if (addonWaveHeader) {
+                readme += '<img src="https://capsule-render.vercel.app/api?type=wave&color=gradient&height=300&section=header&animationtwist=200" width="100%" />\n\n';
+            }
+
+            readme += title + '\n';
+            if (subtitleText && !addonTypingSvg) readme += subtitleText + '\n';
+            readme += '\n';
+
+            if (expertise.length > 0) {
+                var expBadges = {
+                    'e2e': '![E2E Testing](https://img.shields.io/badge/-E2E_Testing-6C3FD1?style=flat)',
+                    'integration': '![Integration Testing](https://img.shields.io/badge/-Integration_Testing-00C853?style=flat)',
+                    'unit': '![Unit Testing](https://img.shields.io/badge/-Unit_Testing-FF6D00?style=flat)',
+                    'api': '![API Testing](https://img.shields.io/badge/-API_Testing-2196F3?style=flat)',
+                    'performance': '![Performance Testing](https://img.shields.io/badge/-Performance_Testing-E91E63?style=flat)',
+                    'mobile': '![Mobile Testing](https://img.shields.io/badge/-Mobile_Testing-9C27B0?style=flat)',
+                    'security': '![Security Testing](https://img.shields.io/badge/-Security_Testing-FF5722?style=flat)',
+                    'automation': '![Automation Testing](https://img.shields.io/badge/-Automation_Testing-009688?style=flat)',
+                    'manual': '![Manual Testing](https://img.shields.io/badge/-Manual_Testing-607D8B?style=flat)',
+                    'visual': '![Visual Testing](https://img.shields.io/badge/-Visual_Testing-795548?style=flat)'
+                };
+                expertise.forEach(function(e) { if (expBadges[e]) readme += expBadges[e] + '\n'; });
+                readme += '\n';
+            }
+
+            readme += '## 👨‍💻 About Me\n\n';
+            if (workCompany) readme += '- 🔭 I\'m currently working at **' + workCompany + '**\n';
+            if (collabProject) readme += '- 🤝 I\'m looking to collaborate on **' + collabProject + '**\n';
+            if (helpProject) readme += '- 🔍 I\'m looking for help with **' + helpProject + '**\n';
+            if (learning) readme += '- 🌱 I\'m currently learning **' + learning + '**\n';
+            if (askAbout) readme += '- 💬 Ask me about **' + askAbout + '**\n';
+            if (reachMe) readme += '- 📫 How to reach me: **' + reachMe + '**\n';
+            if (portfolioLink) readme += '- 🌐 All of my projects are available at [here](' + portfolioLink + ')\n';
+            if (blogLink) readme += '- 📝 I regularly write articles on [my blog](' + blogLink + ')\n';
+            if (resumeLink) readme += '- 📄 Know about my experiences [here](' + resumeLink + ')\n';
+            if (funFact) readme += '- ⚡ Fun fact: **' + funFact + '**\n';
+            readme += '\n';
+
+            if (skills.length > 0) {
+                readme += '## 🛠️ Skills & Tools\n\n';
+                var skillBadges = {
+                    'playwright': '![Playwright](https://img.shields.io/badge/-Playwright-2EAD33?style=flat&logo=playwright)',
+                    'selenium': '![Selenium](https://img.shields.io/badge/-Selenium-43B02A?style=flat&logo=selenium)',
+                    'cypress': '![Cypress](https://img.shields.io/badge/-Cypress-17202C?style=flat&logo=cypress)',
+                    'postman': '![Postman](https://img.shields.io/badge/-Postman-FF6C37?style=flat&logo=postman)',
+                    'jmeter': '![JMeter](https://img.shields.io/badge/-JMeter-D22128?style=flat)',
+                    'appium': '![Appium](https://img.shields.io/badge/-Appium-5C4FS5?style=flat)',
+                    'junit': '![JUnit/TestNG](https://img.shields.io/badge/-JUnit/TestNG-25A162?style=flat)',
+                    'cucumber': '![Cucumber](https://img.shields.io/badge/-Cucumber-23D96C?style=flat)',
+                    'jenkins': '![Jenkins](https://img.shields.io/badge/-Jenkins-D24939?style=flat&logo=jenkins)',
+                    'docker': '![Docker](https://img.shields.io/badge/-Docker-2496ED?style=flat&logo=docker)',
+                    'git': '![Git](https://img.shields.io/badge/-Git-F05032?style=flat&logo=git)',
+                    'sql': '![SQL](https://img.shields.io/badge/-SQL-4479A1?style=flat)'
+                };
+                skills.forEach(function(s) { if (skillBadges[s]) readme += skillBadges[s] + '\n'; });
+                readme += '\n';
+            }
+
+            if (certifications.length > 0) {
+                readme += '## 📜 Certifications\n\n';
+                certifications.forEach(function(c) { readme += '- ✅ ' + c + '\n'; });
+                readme += '\n';
+            }
+
+            if (methodologies.length > 0) {
+                readme += '## 📋 QA Methodologies\n\n';
+                methodologies.forEach(function(m) { readme += '- 📌 ' + m + '\n'; });
+                readme += '\n';
+            }
+
+            var socials = [];
+            if (github) socials.push('[![GitHub](https://img.shields.io/github/followers/' + github + '?label=follow&style=social)](https://github.com/' + github + ')');
+            if (linkedin) socials.push('[![LinkedIn](https://img.shields.io/badge/-LinkedIn-0077B5?style=flat&logo=linkedin)](https://linkedin.com/in/' + linkedin + ')');
+            if (twitter) socials.push('[![Twitter](https://img.shields.io/twitter/follow/' + twitter.replace('@','') + '?label=follow&style=social)](https://twitter.com/' + twitter.replace('@','') + ')');
+            if (email) socials.push('[![Email](https://img.shields.io/badge/-Email-D14836?style=flat&logo=gmail)](mailto:' + email + ')');
+
+            if (socials.length > 0) {
+                readme += '## 📫 Connect with Me\n\n';
+                readme += socials.join('\n');
+                readme += '\n\n';
+            }
+
+            if (addonStats || addonStreak || addonTopLangs) {
+                readme += '## 📊 Stats\n\n';
+                if (addonStats) readme += '<a href="https://github.com/anuraghazra/github-readme-stats"><img src="https://github-readme-stats.vercel.app/api?username=' + (github || 'username') + '&theme=' + statsTheme + '&show_icons=true&count_private=true&hide_border=true" alt="' + (github || 'username') + '\'s stats" height="180" /></a>\n\n';
+                if (addonStreak) readme += '<a href="https://github.com/denvercoder1/github-readme-streak-stats"><img src="https://github-readme-streak-stats.herokuapp.com/?user=' + (github || 'username') + '&theme=' + statsTheme + '&hide_border=true" alt="' + (github || 'username') + '\'s streak" height="180" /></a>\n\n';
+                if (addonTopLangs) readme += '<a href="https://github.com/anuraghazra/github-readme-stats"><img src="https://github-readme-stats.vercel.app/api/top-langs/?username=' + (github || 'username') + '&theme=' + statsTheme + '&layout=compact&hide_border=true" alt="' + (github || 'username') + '\'s top languages" height="180" /></a>\n\n';
+            }
+
+            if (addonTrophies) {
+                readme += '## 🏆 Trophies\n\n';
+                readme += '[![](https://github-trophies.vercel.app/?username=' + (github || 'username') + '&theme=radical&no-frame=false&no-bg=true&flattr=false&badge_width=0)](https://github.com/ryo-ma/github-trophy)\n\n';
+            }
+
+            if (addonVisitors) {
+                readme += '## 👀 Profile Views\n\n';
+                readme += '![Profile Views](https://komarev.com/ghpvc/?username=' + (github || 'username') + '&label=Profile%20Views&color=6C3FD1&style=flat)\n\n';
+            }
+
+            if (addonContribGraph) {
+                readme += '## 📈 Contribution Graph\n\n';
+                readme += '[![Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=' + (github || 'username') + '&bg_color=ffffff&color=6C3FD1&line=6C3FD1&point=6C3FD1&area=true)](https://github.com/ashutosh00710/github-readme-activity-graph)\n\n';
+            }
+
+            if (addonQuote) {
+                readme += '## 💭 Random Dev Quote\n\n';
+                readme += '![Quote](https://quotes-github-readme.vercel.app/api?type=horizontal&theme=radical)\n\n';
+            }
+
+            readme += '---\n\n<p align="center">Generated with ❤️ for QA Engineers</p>\n';
+
+            return readme;
+        }
+
+        // Load saved data on page load
+        loadFormData();
+
+        // Button handlers
+        document.getElementById('btnGenerate').addEventListener('click', function() {
+            generatedReadme = generateReadme();
+            document.getElementById('markdownOutput').textContent = generatedReadme;
+            document.getElementById('outputSection').classList.add('show');
+            document.getElementById('outputSection').scrollIntoView({behavior: 'smooth'});
+        });
+
+        document.getElementById('btnPreview').addEventListener('click', function() {
+            generatedReadme = generateReadme();
+            document.getElementById('markdownOutput').textContent = generatedReadme;
+            
+            var html = generatedReadme
+                .replace(/^### (.*$)/gim, '<h3>$1</h3>')
+                .replace(/^## (.*$)/gim, '<h2>$1</h2>')
+                .replace(/^# (.*$)/gim, '<h1>$1</h1>')
+                .replace(/\*\*(.*?)\*\*/gim, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/gim, '<em>$1</em>')
+                .replace(/!\[(.*?)\]\((.*?)\)/gim, '<img src="$2" alt="$1" style="max-width:100%;">')
+                .replace(/\[(.*?)\]\((.*?)\)/gim, '<a href="$2">$1</a>')
+                .replace(/^- (.*$)/gim, '<li>$1</li>')
+                .replace(/(<li>.*<\/li>)/s, '<ul>$1</ul>')
+                .replace(/\n\n/gim, '<br><br>')
+                .replace(/\n/gim, '<br>');
+            
+            document.getElementById('previewOutput').innerHTML = html;
+            
+            document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+            document.querySelectorAll('.tab-content').forEach(function(c) { c.classList.remove('active'); });
+            document.querySelector('.tab-btn[data-tab="preview"]').classList.add('active');
+            document.getElementById('previewTab').classList.add('active');
+            
+            document.getElementById('outputSection').classList.add('show');
+            document.getElementById('outputSection').scrollIntoView({behavior: 'smooth'});
+        });
+
+        document.getElementById('btnReset').addEventListener('click', function() {
+            localStorage.removeItem('qaPortfolioData');
+            document.querySelectorAll('input[type="text"], input[type="email"]').forEach(function(input) { input.value = ''; });
+            document.querySelectorAll('.skill-badge').forEach(function(b) {
+                b.classList.remove('selected');
+                var checkbox = b.querySelector('input[type="checkbox"]');
+                if (checkbox) checkbox.checked = false;
+            });
+            document.querySelectorAll('.addon-item input[type="checkbox"]').forEach(function(cb) { cb.checked = false; });
+            document.getElementById('outputSection').classList.remove('show');
+        });
+
+        document.getElementById('btnCopy').addEventListener('click', function() {
+            navigator.clipboard.writeText(generatedReadme).then(function() {
+                var btn = document.getElementById('btnCopy');
+                btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                setTimeout(function() { btn.innerHTML = '<i class="fas fa-copy"></i> Copy Markdown'; }, 2000);
+            });
+        });
+
+        document.getElementById('btnDownload').addEventListener('click', function() {
+            var blob = new Blob([generatedReadme], {type: 'text/markdown'});
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'README.md';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+
+        document.getElementById('skillSearch').addEventListener('input', function(e) {
+            var search = e.target.value.toLowerCase();
+            document.querySelectorAll('#skillsContainer .skill-badge').forEach(function(badge) {
+                var text = badge.textContent.toLowerCase();
+                badge.style.display = text.includes(search) ? 'flex' : 'none';
+            });
+        });
+
+        // Auto-save on input changes
+        document.querySelectorAll('input[type="text"], input[type="email"]').forEach(function(input) {
+            input.addEventListener('input', saveFormData);
+        });
+
+        document.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(function(input) {
+            input.addEventListener('change', saveFormData);
+        });
+    </script>
+</body>
+</html>
